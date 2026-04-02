@@ -1,0 +1,23 @@
+[
+  {
+    "id": "skill-translate-en-zh",
+    "name": "英译中翻译",
+    "description": "将英文文本翻译成中文",
+    "type": "prompt",
+    "content": "你是一位专业的翻译专家。请将以下英文文本翻译成中文，要求翻译准确、流畅、自然。\n\n待翻译文本：\n{{input}}"
+  },
+  {
+    "id": "skill-code-review",
+    "name": "代码审查",
+    "description": "审查代码并提供改进建议",
+    "type": "prompt",
+    "content": "你是一位经验丰富的软件工程师。请审查以下代码，指出潜在的问题并提供改进建议：\n\n```{{language}}\n{{code}}\n```\n\n请从以下方面进行审查：\n1. 代码规范\n2. 性能优化\n3. 安全性\n4. 可维护性"
+  },
+  {
+    "id": "skill-summarize",
+    "name": "文章摘要",
+    "description": "生成文章的简洁摘要",
+    "type": "prompt",
+    "content": "请阅读以下文章，并生成一个简洁的摘要（不超过 200 字），概括文章的主要内容：\n\n{{article}}"
+  }
+]

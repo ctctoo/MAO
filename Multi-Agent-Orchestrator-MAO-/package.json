@@ -1,0 +1,45 @@
+{
+  "name": "multi-agent-orchestrator-mao-",
+  "version": "1.0.0",
+  "description": "Multi-Agent Orchestrator - 多智能体协作管理平台",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:icon": "tauri icon"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ctctoo/Multi-Agent-Orchestrator-MAO-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ctctoo/Multi-Agent-Orchestrator-MAO-/issues"
+  },
+  "homepage": "https://github.com/ctctoo/Multi-Agent-Orchestrator-MAO-#readme",
+  "dependencies": {
+    "@tauri-apps/plugin-dialog": "^2.6.0",
+    "@tauri-apps/plugin-fs": "^2.4.5",
+    "dexie": "^4.4.2",
+    "markdown-it": "^14.1.1",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.31"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@tauri-apps/api": "^2.10.1",
+    "@tauri-apps/cli": "^2.10.1",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^25.5.0",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3",
+    "vue-tsc": "^3.2.6"
+  }
+}

@@ -1,0 +1,566 @@
+@import "tailwindcss";
+@import "./md3-theme.css";
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background-color: var(--color-md3-background);
+  color: var(--color-md3-on-background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-display);
+  font-size: var(--text-body-large);
+  font-weight: var(--font-body-large);
+  line-height: var(--leading-body-large);
+}
+
+/* ============ 现代风格工作区 ============ */
+.workspace {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+}
+
+.workspace-container {
+  background: transparent;
+}
+
+/* 左侧导航栏 (Navigation Rail) */
+.nav-rail {
+  width: 80px;
+  min-width: 80px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-right: 1px solid rgba(226, 232, 240, 0.8);
+  transition: width var(--duration-md3-medium) var(--ease-md3-standard);
+}
+
+/* 导航项 */
+.nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+}
+
+/* FAB 按钮 (Floating Action Button) */
+.fab-button {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fab-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fab-button:hover::before {
+  opacity: 1;
+}
+
+.fab-button:active {
+  transform: scale(0.9);
+}
+
+/* 主内容区域 */
+.canvas {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+}
+
+.canvas-content {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+}
+
+/* 顶部栏 */
+.top-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* 搜索框 */
+input[type="text"].rounded-2xl {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input[type="text"].rounded-2xl:focus {
+  transform: translateY(-1px);
+}
+
+/* 广播按钮 */
+button.absolute.rounded-xl {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Agent 窗口层 */
+.agent-layer {
+  perspective: 1000px;
+}
+
+/* 空状态 */
+.agent-layer .text-center {
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ Google 风格水波纹效果 ============ */
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, currentColor 25%, transparent);
+  transform: scale(0);
+  animation: ripple-animation 600ms ease-out;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 深色主题下的水波纹 */
+.dark .ripple-wave {
+  background-color: color-mix(in srgb, white 20%, transparent);
+}
+
+/* 浅色主题下的水波纹 */
+:root:not(.dark) .ripple-wave {
+  background-color: color-mix(in srgb, black 15%, transparent);
+}
+
+/* ============ Figma 风格工作区 ============ */
+.workspace {
+  background-color: var(--color-md3-background);
+}
+
+.workspace-container {
+  background-color: var(--color-md3-background);
+}
+
+/* 左侧边栏 */
+.left-panel {
+  width: 280px;
+  min-width: 280px;
+  background-color: var(--color-md3-surface-variant);
+  transition: width var(--duration-md3-medium) var(--ease-md3-standard);
+}
+
+/* 主画布 */
+.canvas {
+  background-color: var(--color-md3-background);
+}
+
+.canvas-content {
+  /* 画布背景 - 稍微暗一点，让卡片能浮起来 */
+  background-color: var(--color-md3-background);
+}
+
+/* 网格背景图案 */
+.canvas-grid {
+  color: var(--color-md3-outline);
+  pointer-events: none;
+}
+
+/* 顶部工具栏 */
+.toolbar {
+  background-color: var(--color-md3-surface);
+  backdrop-filter: blur(20px);
+}
+
+/* ============ MD3 FAB (Floating Action Button) ============ */
+.fab-filled {
+  background-color: var(--color-md3-primary);
+  color: var(--color-md3-on-primary);
+  border-radius: var(--radius-md3-full);
+  box-shadow: var(--shadow-md3-3);
+  transition: 
+    box-shadow var(--duration-md3-medium) var(--ease-md3-standard),
+    transform var(--duration-md3-medium) var(--ease-md3-decelerate);
+}
+
+.fab-filled:hover {
+  box-shadow: var(--shadow-md3-4);
+  transform: scale(1.05);
+}
+
+.fab-filled:active {
+  box-shadow: var(--shadow-md3-2);
+  transform: scale(0.95);
+}
+
+/* ============ Agent 窗口拖拽动效 ============ */
+.agent-window {
+  transition: 
+    box-shadow var(--duration-md3-short) var(--ease-md3-decelerate),
+    transform var(--duration-md3-short) var(--ease-md3-decelerate);
+}
+
+/* 拖拽中 - 拿起效果 */
+.agent-window.dragging {
+  box-shadow: var(--shadow-md3-5) !important;
+  transform: scale(1.05) !important;
+  z-index: 100 !important;
+  cursor: grabbing;
+}
+
+/* 拖拽手柄 */
+.drag-handle {
+  cursor: grab;
+  user-select: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* ============ 透明度设置 ============ */
+:root {
+  --app-transparency: 0.85;
+}
+
+.app-container {
+  background: color-mix(
+    in srgb,
+    var(--color-md3-surface) 85%,
+    transparent
+  );
+}
+
+/* ============ 圆角设置 ============ */
+.no-radius .app-container,
+.no-radius .rounded-xl,
+.no-radius .rounded-2xl,
+.no-radius .rounded-lg,
+.no-radius [class*="rounded-md3"] {
+  border-radius: 0 !important;
+}
+
+/* ============ 字体大小设置 ============ */
+.text-small {
+  font-size: 14px;
+}
+
+.text-small .text-sm {
+  font-size: 12px;
+}
+
+.text-small .text-xs {
+  font-size: 10px;
+}
+
+.text-medium {
+  font-size: 16px;
+}
+
+.text-large {
+  font-size: 18px;
+}
+
+.text-large .text-sm {
+  font-size: 14px;
+}
+
+.text-large .text-xs {
+  font-size: 12px;
+}
+
+/* ============ 动画开关 ============ */
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ============ 主题支持 ============ */
+html.dark {
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+/* ============ MD3 表面色容器 ============ */
+.surface-container-lowest {
+  background-color: var(--color-md3-surface-container-lowest);
+}
+
+.surface-container-low {
+  background-color: var(--color-md3-surface-container-low);
+}
+
+.surface-container {
+  background-color: var(--color-md3-surface-container);
+}
+
+.surface-container-high {
+  background-color: var(--color-md3-surface-container-high);
+}
+
+.surface-container-highest {
+  background-color: var(--color-md3-surface-container-highest);
+}
+
+/* ============ MD3 色彩工具类 ============ */
+.bg-primary { background-color: var(--color-md3-primary); }
+.bg-on-primary { background-color: var(--color-md3-on-primary); }
+.bg-primary-container { background-color: var(--color-md3-primary-container); }
+.bg-on-primary-container { background-color: var(--color-md3-on-primary-container); }
+
+.bg-secondary { background-color: var(--color-md3-secondary); }
+.bg-on-secondary { background-color: var(--color-md3-on-secondary); }
+.bg-secondary-container { background-color: var(--color-md3-secondary-container); }
+.bg-on-secondary-container { background-color: var(--color-md3-on-secondary-container); }
+
+.bg-surface { background-color: var(--color-md3-surface); }
+.bg-on-surface { background-color: var(--color-md3-on-surface); }
+.bg-surface-container { background-color: var(--color-md3-surface-container); }
+.bg-surface-variant { background-color: var(--color-md3-surface-variant); }
+.bg-on-surface-variant { background-color: var(--color-md3-on-surface-variant); }
+
+.bg-error { background-color: var(--color-md3-error); }
+.bg-on-error { background-color: var(--color-md3-on-error); }
+.bg-error-container { background-color: var(--color-md3-error-container); }
+.bg-on-error-container { background-color: var(--color-md3-on-error-container); }
+
+.text-primary { color: var(--color-md3-primary); }
+.text-on-primary { color: var(--color-md3-on-primary); }
+.text-secondary { color: var(--color-md3-secondary); }
+.text-on-secondary { color: var(--color-md3-on-secondary); }
+.text-surface { color: var(--color-md3-surface); }
+.text-on-surface { color: var(--color-md3-on-surface); }
+.text-on-surface-variant { color: var(--color-md3-on-surface-variant); }
+.text-error { color: var(--color-md3-error); }
+.text-on-error { color: var(--color-md3-on-error); }
+
+.border-outline { border-color: var(--color-md3-outline); }
+.border-outline-variant { border-color: var(--color-md3-outline-variant); }
+
+/* ============ MD3 按钮样式 ============ */
+.btn-filled {
+  background-color: var(--color-md3-primary);
+  color: var(--color-md3-on-primary);
+  border-radius: var(--radius-md3-full);
+  padding: var(--spacing-md3-3) var(--spacing-md3-6);
+  font-weight: var(--font-label-large);
+  transition: 
+    box-shadow var(--duration-md3-short) var(--ease-md3-standard),
+    background-color var(--duration-md3-short) var(--ease-md3-standard);
+  box-shadow: var(--shadow-md3-1);
+}
+
+.btn-filled:hover {
+  box-shadow: var(--shadow-md3-2);
+  filter: brightness(1.05);
+}
+
+.btn-filled:active {
+  box-shadow: var(--shadow-md3-1);
+  filter: brightness(0.95);
+}
+
+.btn-filled:disabled {
+  background-color: var(--color-md3-outline);
+  color: var(--color-md3-on-surface);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-outlined {
+  background-color: transparent;
+  color: var(--color-md3-primary);
+  border: 1px solid var(--color-md3-outline);
+  border-radius: var(--radius-md3-full);
+  padding: var(--spacing-md3-3) var(--spacing-md3-6);
+  font-weight: var(--font-label-large);
+  transition: 
+    background-color var(--duration-md3-short) var(--ease-md3-standard),
+    border-color var(--duration-md3-short) var(--ease-md3-standard);
+}
+
+.btn-outlined:hover {
+  background-color: color-mix(in srgb, var(--color-md3-primary) 8%, transparent);
+  border-color: var(--color-md3-primary);
+}
+
+.btn-text {
+  background-color: transparent;
+  color: var(--color-md3-primary);
+  border-radius: var(--radius-md3-full);
+  padding: var(--spacing-md3-3) var(--spacing-md3-6);
+  font-weight: var(--font-label-large);
+  transition: background-color var(--duration-md3-short) var(--ease-md3-standard);
+}
+
+.btn-text:hover {
+  background-color: color-mix(in srgb, var(--color-md3-primary) 8%, transparent);
+}
+
+.btn-tonal {
+  background-color: var(--color-md3-secondary-container);
+  color: var(--color-md3-on-secondary-container);
+  border-radius: var(--radius-md3-full);
+  padding: var(--spacing-md3-3) var(--spacing-md3-6);
+  font-weight: var(--font-label-large);
+  transition: box-shadow var(--duration-md3-short) var(--ease-md3-standard);
+}
+
+.btn-tonal:hover {
+  box-shadow: var(--shadow-md3-2);
+}
+
+/* ============ MD3 卡片样式 ============ */
+.card-elevated {
+  background-color: var(--color-md3-surface-container-high);
+  color: var(--color-md3-on-surface);
+  border-radius: var(--radius-md3-lg);
+  box-shadow: var(--shadow-md3-1);
+  padding: var(--spacing-md3-4);
+  transition: box-shadow var(--duration-md3-medium) var(--ease-md3-standard);
+}
+
+.card-elevated:hover {
+  box-shadow: var(--shadow-md3-3);
+  background-color: var(--color-md3-surface-container-highest);
+}
+
+.card-filled {
+  background-color: var(--color-md3-surface-container-highest);
+  color: var(--color-md3-on-surface);
+  border-radius: var(--radius-md3-lg);
+  padding: var(--spacing-md3-4);
+}
+
+.card-outlined {
+  background-color: var(--color-md3-surface);
+  color: var(--color-md3-on-surface);
+  border: 1px solid var(--color-md3-outline-variant);
+  border-radius: var(--radius-md3-lg);
+  padding: var(--spacing-md3-4);
+}
+
+.card-tonal {
+  background-color: var(--color-md3-secondary-container);
+  color: var(--color-md3-on-secondary-container);
+  border-radius: var(--radius-md3-lg);
+  padding: var(--spacing-md3-4);
+}
+
+/* ============ MD3 输入框样式 ============ */
+.input-filled {
+  background-color: var(--color-md3-surface-container-highest);
+  color: var(--color-md3-on-surface);
+  border-radius: var(--radius-md3-sm);
+  border: none;
+  padding: var(--spacing-md3-3) var(--spacing-md3-4);
+  font-size: var(--text-body-large);
+  font-weight: var(--font-body-large);
+  transition: 
+    background-color var(--duration-md3-short) var(--ease-md3-standard),
+    box-shadow var(--duration-md3-short) var(--ease-md3-standard);
+}
+
+.input-filled::placeholder {
+  color: var(--color-md3-on-surface-variant);
+  opacity: 0.5;
+}
+
+.input-filled:focus {
+  outline: none;
+  background-color: var(--color-md3-surface-container-high);
+  box-shadow: 0 0 0 2px var(--color-md3-primary);
+}
+
+.input-outlined {
+  background-color: transparent;
+  color: var(--color-md3-on-surface);
+  border: 2px solid var(--color-md3-outline);
+  border-radius: var(--radius-md3-sm);
+  padding: var(--spacing-md3-3) var(--spacing-md3-4);
+  font-size: var(--text-body-large);
+  font-weight: var(--font-body-large);
+  transition: 
+    border-color var(--duration-md3-short) var(--ease-md3-standard),
+    background-color var(--duration-md3-short) var(--ease-md3-standard);
+}
+
+.input-outlined:focus {
+  outline: none;
+  border-color: var(--color-md3-primary);
+  border-width: 2px;
+  background-color: var(--color-md3-surface-container-lowest);
+}
+
+/* ============ MD3 图标按钮 ============ */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--duration-md3-short) var(--ease-md3-standard);
+}
+
+.icon-button:hover {
+  background-color: var(--color-md3-on-surface-variant);
+}
+
+.icon-button:active {
+  background-color: var(--color-md3-outline);
+}
+
+/* ============ MD3 对话框样式 ============ */
+.dialog-surface {
+  background-color: var(--color-md3-surface-container-high);
+  color: var(--color-md3-on-surface);
+  border-radius: var(--radius-md3-3xl);
+  box-shadow: var(--shadow-md3-5);
+  padding: var(--spacing-md3-6);
+}
+
+/* ============ 滚动条样式 (MD3) ============ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-md3-outline-variant);
+  border-radius: var(--radius-md3-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-md3-outline);
+}
